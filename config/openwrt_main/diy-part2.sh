@@ -9,11 +9,14 @@
 # ------------------------------- Main source configuration -------------------------------
 #
 
+
 # Fix Linux 6.18 new ARM erratum option
 KCFG="target/linux/armsr/armv8/config-6.18"
 
-grep -q '^CONFIG_ARM64_ERRATUM_2738461=y$' "$KCFG" || \
+if [ -f "$KCFG" ] && ! grep -q '^CONFIG_ARM64_ERRATUM_2738461=y$' "$KCFG"; then
     echo 'CONFIG_ARM64_ERRATUM_2738461=y' >> "$KCFG"
+    echo "Added ARM64_ERRATUM_2738461=y to $KCFG"
+fi
 # Set the default LAN IP address
 default_ip="192.168.1.1"
 ip_regex="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
