@@ -28,6 +28,7 @@ on:
           - e25
           - e52c
           - e54c
+          - e54c-dsa
           - ht2
           - h28k
           - h66k
@@ -75,7 +76,6 @@ on:
         default: "ophub/kernel"
         type: choice
         options:
-          - breakingbadboy/OpenWrt
           - ophub/kernel
       openwrt_kernel:
         description: "Select kernel version"
